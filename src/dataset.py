@@ -177,4 +177,4 @@ if __name__ == "__main__":
     print(f"Batch masks shape: {batch_masks.shape}")
     print(f"Batch labels shape: {batch_labels.shape}")
     
-    print(f"\n Dataset and DataLoader working correctly!")
+    print("\n Dataset and DataLoader working correctly!")

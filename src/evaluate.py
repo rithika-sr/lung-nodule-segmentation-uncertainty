@@ -82,21 +82,21 @@ def evaluate_model(model_path, data_dir, n_mc_samples=20, num_visualizations=5):
     
     stats = analyze_uncertainty_statistics(uncertainties, predictions, masks)
     
-    print(f"\n Overall Uncertainty Statistics:")
+    print("\n Overall Uncertainty Statistics:")
     print(f"   Mean uncertainty: {stats['mean_uncertainty']:.6f}")
     print(f"   Std uncertainty: {stats['std_uncertainty']:.6f}")
     print(f"   Max uncertainty: {stats['max_uncertainty']:.6f}")
     print(f"   Min uncertainty: {stats['min_uncertainty']:.6f}")
     
-    print(f"\n Uncertainty by Correctness:")
+    print("\n Uncertainty by Correctness:")
     print(f"   Correct predictions: {stats['mean_uncertainty_correct']:.6f}")
     print(f"   Incorrect predictions: {stats['mean_uncertainty_incorrect']:.6f}")
     
     if stats['mean_uncertainty_incorrect'] > stats['mean_uncertainty_correct']:
-        print(f"\n Good! Model is MORE uncertain on incorrect predictions!")
+        print("\n Good! Model is MORE uncertain on incorrect predictions!")
         print(f"   Ratio: {stats['mean_uncertainty_incorrect'] / stats['mean_uncertainty_correct']:.2f}x")
     else:
-        print(f"\n  Model uncertainty needs calibration")
+        print("\n  Model uncertainty needs calibration")
     
     # Save uncertainty statistics plot
     plots_dir = Path('../results/plots')
@@ -109,7 +109,7 @@ def evaluate_model(model_path, data_dir, n_mc_samples=20, num_visualizations=5):
     
     # Visualize samples
     print(f"\n{'='*70}")
-    print(f"CREATING VISUALIZATIONS")
+    print("CREATING VISUALIZATIONS")
     print(f"{'='*70}")
     
     images = results['images']
@@ -139,7 +139,7 @@ def evaluate_model(model_path, data_dir, n_mc_samples=20, num_visualizations=5):
     print("EVALUATION COMPLETE!")
     print(f"{'='*70}")
     print(f"\n Results saved to: {plots_dir}")
-    print(f"\n Key Findings:")
+    print("\n Key Findings:")
     print(f"   • Model achieved {avg_dice:.2%} Dice score")
     print(f"   • Uncertainty is {'higher' if stats['mean_uncertainty_incorrect'] > stats['mean_uncertainty_correct'] else 'lower'} on incorrect predictions")
     print(f"   • Generated {num_samples} uncertainty visualizations")

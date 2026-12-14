@@ -3,10 +3,8 @@ Uncertainty Quantification using Monte Carlo Dropout
 """
 
 import torch
-import numpy as np
 from tqdm import tqdm
 import matplotlib.pyplot as plt
-from pathlib import Path
 
 
 class MonteCarloDropout:

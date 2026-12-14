@@ -3,7 +3,6 @@ Data Preprocessing Module for LUNA16 Lung Nodule Segmentation
 Extracts patches around nodules and prepares data for training
 """
 
-import os
 import numpy as np
 import pandas as pd
 import SimpleITK as sitk
