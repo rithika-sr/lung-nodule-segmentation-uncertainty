@@ -1,5 +1,6 @@
 # Lung Nodule Segmentation with Uncertainty Quantification
 
+[![CI](https://github.com/rithika-sr/lung-nodule-segmentation-uncertainty/actions/workflows/ci.yml/badge.svg)](https://github.com/rithika-sr/lung-nodule-segmentation-uncertainty/actions/workflows/ci.yml)
 [![Python](https://img.shields.io/badge/Python-3.8+-blue.svg)](https://www.python.org/downloads/)
 [![PyTorch](https://img.shields.io/badge/PyTorch-2.0+-ee4c2c.svg)](https://pytorch.org/)
 
@@ -138,6 +139,17 @@ python train.py --num_epochs 20 --batch_size 2
 # 3. Evaluate with uncertainty quantification
 python evaluate.py --n_mc_samples 20 --num_visualizations 5
 ```
+
+### Tests
+
+The unit tests run on small synthetic tensors, so they need no CT data or GPU. They cover the U-Net shapes, the Dice/IoU metrics and losses, checkpointing, Monte Carlo dropout and the dataset splits.
+
+```bash
+pip install -r requirements-dev.txt
+pytest -q
+```
+
+CI runs them, plus a lint check, on every push.
 
 ---
 
